@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maya Chen — Music Teacher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F4EE;
+    --ink: #1A1714;
+    --ink-muted: #6B6560;
+    --cream: #EDE9E0;
+    --accent: #C4622D;
+    --accent-light: #F0D9CC;
+    --teal: #2A6B5E;
+    --teal-light: #C8DDD9;
+    --border: rgba(26,23,20,0.12);
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(247,244,238,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--ink-muted);
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  .nav-cta {
+    background: var(--ink);
+    color: var(--bg) !important;
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    padding: 80px 48px 80px 48px;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 28px;
+  }
+  .hero-tag::before {
+    content: ''; display: block;
+    width: 24px; height: 1px; background: var(--accent);
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-body {
+    font-size: 17px;
+    color: var(--ink-muted);
+    line-height: 1.7;
+    max-width: 420px;
+    margin-bottom: 44px;
+    font-weight: 300;
+  }
+
+  .hero-btns {
+    display: flex; gap: 14px; align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    padding: 14px 30px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-size: 15px; font-weight: 500;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #A54F22; transform: translateY(-2px); }
+
+  .btn-secondary {
+    color: var(--ink);
+    padding: 14px 0;
+    text-decoration: none;
+    font-size: 15px;
+    border-bottom: 1.5px solid var(--ink);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-secondary:hover { color: var(--accent); border-color: var(--accent); }
+
+  .hero-stats {
+    display: flex; gap: 32px;
+    margin-top: 60px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: var(--serif); font-size: 32px; font-weight: 700; color: var(--ink);
+    display: block;
+  }
+  .stat-label { font-size: 13px; color: var(--ink-muted); }
+
+  /* HERO RIGHT */
+  .hero-right {
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: flex-end;
+  }
+
+  .hero-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: linear-gradient(160deg, #E8E0D4 0%, #D4C8B8 100%);
+    position: relative;
+  }
+
+  .waveform {
+    display: flex; gap: 4px; align-items: center;
+    position: absolute; bottom: 48px; left: 48px;
+    background: rgba(247,244,238,0.9);
+    padding: 14px 20px;
+    border-radius: 100px;
+  }
+  .waveform-bar {
+    width: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    animation: wave 1.2s ease-in-out infinite;
+  }
+  .waveform-bar:nth-child(1) { height: 12px; animation-delay: 0s; }
+  .waveform-bar:nth-child(2) { height: 20px; animation-delay: 0.1s; }
+  .waveform-bar:nth-child(3) { height: 28px; animation-delay: 0.2s; }
+  .waveform-bar:nth-child(4) { height: 16px; animation-delay: 0.3s; }
+  .waveform-bar:nth-child(5) { height: 24px; animation-delay: 0.4s; }
+  .waveform-bar:nth-child(6) { height: 10px; animation-delay: 0.5s; }
+  .waveform-bar:nth-child(7) { height: 20px; animation-delay: 0.15s; }
+  .waveform-label { font-size: 12px; font-weight: 500; color: var(--ink); margin-left: 10px; }
+
+  @keyframes wave {
+    0%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(0.4); }
+  }
+
+  .hero-instrument-badge {
+    position: absolute; top: 48px; right: 48px;
+    background: var(--teal);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 100px;
+    font-size: 13px; font-weight: 500;
+  }
+
+  .hero-circle {
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -60%);
+  }
+  .hero-circle-2 {
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: var(--teal-light);
+    position: absolute;
+    bottom: 100px; right: 60px;
+  }
+
+  .music-note {
+    font-size: 100px;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.15;
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translate(-50%, -50%) rotate(-5deg); }
+    50% { transform: translate(-50%, -54%) rotate(5deg); }
+  }
+
+  /* SECTION SHARED */
+  section { padding: 100px 48px; }
+
+  .section-header {
+    display: flex; align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 64px;
+    gap: 40px;
+  }
+
+  .section-label {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .section-desc {
+    max-width: 360px;
+    color: var(--ink-muted);
+    font-size: 16px;
+    line-height: 1.7;
+    font-weight: 300;
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  /* SERVICES */
+  #services { background: var(--ink); color: var(--bg); }
+  #services .section-label { color: var(--accent); }
+  #services .section-title { color: var(--bg); }
+  #services .section-desc { color: rgba(247,244,238,0.6); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    border: 2px solid rgba(247,244,238,0.08);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .service-card {
+    background: rgba(247,244,238,0.04);
+    padding: 44px 40px;
+    position: relative;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .service-card:hover { background: rgba(247,244,238,0.08); }
+
+  .service-number {
+    font-family: var(--serif);
+    font-size: 48px; font-weight: 700;
+    color: rgba(247,244,238,0.1);
+    position: absolute; top: 24px; right: 28px;
+    line-height: 1;
+  }
+
+  .service-icon {
+    font-size: 28px; margin-bottom: 20px;
+  }
+
+  .service-title {
+    font-family: var(--serif);
+    font-size: 22px; font-weight: 700;
+    color: var(--bg);
+    margin-bottom: 12px;
+  }
+
+  .service-desc {
+    font-size: 14px;
+    color: rgba(247,244,238,0.55);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .service-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .tag {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 5px 12px;
+    border-radius: 100px;
+    border: 1px solid rgba(247,244,238,0.15);
+    color: rgba(247,244,238,0.6);
+  }
+
+  /* ABOUT */
+  #about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    padding: 100px 48px;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+  .about-img {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background: var(--cream);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-img-inner {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #E2D9CC 0%, #C8BBAA 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 72px; opacity: 0.4;
+  }
+  .about-badge {
+    position: absolute;
+    bottom: -20px; right: -20px;
+    background: var(--accent);
+    color: #fff;
+    padding: 20px 24px;
+    border-radius: 12px;
+    font-family: var(--serif);
+    text-align: center;
+  }
+  .about-badge-num { font-size: 36px; font-weight: 700; display: block; line-height: 1; }
+  .about-badge-text { font-size: 12px; opacity: 0.85; margin-top: 4px; }
+
+  .about-content { padding-right: 20px; }
+  .about-title {
+    font-family: var(--serif);
+    font-size: clamp(30px, 3.5vw, 44px);
+    font-weight: 700; line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  .about-body {
+    font-size: 16px; color: var(--ink-muted);
+    line-height: 1.8; font-weight: 300;
+    margin-bottom: 16px;
+  }
+
+  .instruments-list {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 32px;
+  }
+  .instrument-chip {
+    padding: 8px 18px;
+    border-radius: 100px;
+    border: 1.5px solid var(--border);
+    font-size: 13px; font-weight: 500;
+    color: var(--ink);
+    background: transparent;
+    transition: all 0.2s;
+  }
+  .instrument-chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  /* TESTIMONIALS */
+  #testimonials { background: var(--cream); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .testimonial-card {
+    background: var(--bg);
+    border-radius: 16px;
+    padding: 36px 32px;
+    position: relative;
+  }
+
+  .quote-mark {
+    font-family: var(--serif);
+    font-size: 64px;
+    line-height: 1;
+    color: var(--accent-light);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .testimonial-text {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.65;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+
+  .testimonial-author {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .author-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 500; color: #fff;
+  }
+
+  .author-name { font-size: 14px; font-weight: 500; color: var(--ink); }
+  .author-desc { font-size: 12px; color: var(--ink-muted); }
+
+  .stars { color: var(--accent); font-size: 13px; letter-spacing: 1px; margin-bottom: 16px; }
+
+  /* RESOURCES */
+  #resources {}
+  .resources-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .resource-card {
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 28px;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .resource-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .resource-icon {
+    font-size: 32px; margin-bottom: 16px;
+  }
+  .resource-title { font-size: 16px; font-weight: 500; color: var(--ink); margin-bottom: 8px; }
+  .resource-desc { font-size: 14px; color: var(--ink-muted); line-height: 1.6; }
+  .resource-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 20px; font-size: 13px; font-weight: 500;
+    color: var(--accent); text-decoration: none;
+  }
+
+  /* CTA */
+  #cta {
+    background: var(--teal);
+    color: #fff;
+    text-align: center;
+    padding: 100px 48px;
+  }
+  .cta-title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    max-width: 600px;
+    margin: 0 auto 20px;
+  }
+  .cta-sub {
+    font-size: 17px; color: rgba(255,255,255,0.7);
+    margin-bottom: 44px; font-weight: 300;
+  }
+  .cta-form {
+    display: flex; gap: 12px; justify-content: center;
+    flex-wrap: wrap;
+  }
+  .cta-input {
+    padding: 14px 22px;
+    border-radius: 100px;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    font-size: 15px; font-family: var(--sans);
+    outline: none; width: 260px;
+  }
+  .cta-input::placeholder { color: rgba(255,255,255,0.5); }
+  .cta-input:focus { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.18); }
+  .cta-btn {
+    background: #fff;
+    color: var(--teal);
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-size: 15px; font-weight: 500;
+    border: none; cursor: pointer;
+    font-family: var(--sans);
+    transition: background 0.2s, transform 0.15s;
+  }
+  .cta-btn:hover { background: var(--bg); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(247,244,238,0.5);
+    padding: 48px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo { font-family: var(--serif); font-size: 18px; color: var(--bg); }
+  .footer-links { display: flex; gap: 28px; }
+  .footer-links a { color: rgba(247,244,238,0.5); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--bg); }
+  .footer-copy { font-size: 13px; }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 40px 24px; }
+    section { padding: 60px 24px; }
+    #about { grid-template-columns: 1fr; padding: 60px 24px; }
+    .services-grid, .testimonials-grid, .resources-grid { grid-template-columns: 1fr; }
+    .section-header { flex-direction: column; }
+    footer { flex-direction: column; gap: 24px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Maya Chen</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#resources">Resources</a></li>
+    <li><a href="#cta" class="nav-cta">Book a trial</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <span class="hero-tag">Music teacher · London</span>
+    <h1 class="hero-title">Music that<br>moves <em>you</em><br>forward</h1>
+    <p class="hero-body">1-on-1 lessons, group workshops, and theory training — for beginners and advancing students alike. Online and in-person.</p>
+    <div class="hero-btns">
+      <a href="#cta" class="btn-primary">Book a free trial →</a>
+      <a href="#services" class="btn-secondary">See services</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">120+</span>
+        <span class="stat-label">Students taught</span>
+      </div>
+      <div>
+        <span class="stat-num">8 yrs</span>
+        <span class="stat-label">Teaching experience</span>
+      </div>
+      <div>
+        <span class="stat-num">4.9★</span>
+        <span class="stat-label">Average rating</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-placeholder">
+      <div class="hero-circle"></div>
+      <div class="hero-circle-2"></div>
+      <div class="music-note">♪</div>
+      <span class="hero-instrument-badge">🎹 Piano · Guitar · Voice</span>
+      <div class="waveform">
+        <div class="waveform-bar"></div>
+        <div class="waveform-bar"></div>
+        <div class="waveform-bar"></div>
+        <div class="waveform-bar"></div>
+        <div class="waveform-bar"></div>
+        <div class="waveform-bar"></div>
+        <div class="waveform-bar"></div>
+        <span class="waveform-label">Now teaching</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header fade-up">
+    <div>
+      <div class="section-label">What I offer</div>
+      <h2 class="section-title">Lessons built<br>around you</h2>
+    </div>
+    <p class="section-desc">Whether you're picking up your first instrument or refining advanced technique, there's a format that fits your life and goals.</p>
+  </div>
+  <div class="services-grid fade-up">
+    <div class="service-card">
+      <div class="service-number">01</div>
+      <div class="service-icon">🎵</div>
+      <div class="service-title">1-on-1 Lessons</div>
+      <div class="service-desc">Fully personalised sessions tailored to your pace, goals, and musical taste. Piano, guitar, and voice available.</div>
+      <div class="service-tags">
+        <span class="tag">45 or 60 min</span>
+        <span class="tag">All ages</span>
+        <span class="tag">All levels</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-number">02</div>
+      <div class="service-icon">🎶</div>
+      <div class="service-title">Group Workshops</div>
+      <div class="service-desc">Small group sessions of 3–6 students focused on ensemble playing, song study, and shared learning.</div>
+      <div class="service-tags">
+        <span class="tag">90 min</span>
+        <span class="tag">Max 6 students</span>
+        <span class="tag">Monthly</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-number">03</div>
+      <div class="service-icon">💻</div>
+      <div class="service-title">Online Teaching</div>
+      <div class="service-desc">Live video lessons with the same quality as in-person. Includes session recordings and shared practice notes.</div>
+      <div class="service-tags">
+        <span class="tag">Zoom or Teams</span>
+        <span class="tag">Worldwide</span>
+        <span class="tag">Flexible times</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-number">04</div>
+      <div class="service-icon">🎼</div>
+      <div class="service-title">Theory & Ear Training</div>
+      <div class="service-desc">Build the musical knowledge behind what you play. Covers notation, harmony, intervals, rhythm, and aural skills.</div>
+      <div class="service-tags">
+        <span class="tag">Grade 1–8</span>
+        <span class="tag">Exam prep</span>
+        <span class="tag">Adults welcome</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual fade-up">
+    <div class="about-img">
+      <div class="about-img-inner">🎹</div>
+    </div>
+    <div class="about-badge">
+      <span class="about-badge-num">8+</span>
+      <span class="about-badge-text">Years teaching</span>
+    </div>
+  </div>
+  <div class="about-content fade-up">
+    <div class="section-label">About me</div>
+    <h2 class="about-title">Music is a language — I help you speak it</h2>
+    <p class="about-body">I'm Maya, a classically trained musician and music educator based in London. I studied at the Royal College of Music and have spent the last 8 years teaching students from age 5 to 65.</p>
+    <p class="about-body">My approach is warm and goal-oriented — whether that's passing your Grade 5 exam, learning your favourite song, or simply enjoying music more deeply.</p>
+    <p class="about-body">I believe every student learns differently, so every lesson is shaped around you.</p>
+    <div class="instruments-list">
+      <span class="instrument-chip">🎹 Piano</span>
+      <span class="instrument-chip">🎸 Guitar</span>
+      <span class="instrument-chip">🎤 Voice</span>
+      <span class="instrument-chip">🎼 Music Theory</span>
+      <span class="instrument-chip">👂 Ear Training</span>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-header fade-up">
+    <div>
+      <div class="section-label">Reviews</div>
+      <h2 class="section-title">What students say</h2>
+    </div>
+    <p class="section-desc">Feedback from current and former students — from total beginners to those preparing for conservatoire auditions.</p>
+  </div>
+  <div class="testimonials-grid fade-up">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <span class="quote-mark">"</span>
+      <p class="testimonial-text">Maya has an incredible ability to make complex theory feel natural. My son went from dreading practice to asking for extra lessons.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background: var(--teal);">SR</div>
+        <div>
+          <div class="author-name">Sarah R.</div>
+          <div class="author-desc">Parent of student, age 10</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <span class="quote-mark">"</span>
+      <p class="testimonial-text">I started as a complete beginner at 42. Within a year I was playing pieces I never thought possible. Best investment I've made.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background: var(--accent);">JP</div>
+        <div>
+          <div class="author-name">James P.</div>
+          <div class="author-desc">Adult beginner, piano</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <span class="quote-mark">"</span>
+      <p class="testimonial-text">The online lessons are just as good as in-person. I've been learning guitar from Cape Town for 18 months — exceptional teaching.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background: #7B5EA7;">AL</div>
+        <div>
+          <div class="author-name">Amara L.</div>
+          <div class="author-desc">Online student, guitar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section id="resources">
+  <div class="section-header fade-up">
+    <div>
+      <div class="section-label">Resources</div>
+      <h2 class="section-title">Free materials<br>for students</h2>
+    </div>
+    <p class="section-desc">Worksheets, guides, and tools to support your practice between lessons. Available to all students and visitors.</p>
+  </div>
+  <div class="resources-grid fade-up">
+    <div class="resource-card">
+      <div class="resource-icon">📋</div>
+      <div class="resource-title">Practice Tracker</div>
+      <div class="resource-desc">A printable weekly sheet to track your practice sessions, goals, and progress over time.</div>
+      <a href="#" class="resource-link">Download PDF →</a>
+    </div>
+    <div class="resource-card">
+      <div class="resource-icon">📖</div>
+      <div class="resource-title">Theory Cheat Sheets</div>
+      <div class="resource-desc">Quick reference cards for key signatures, intervals, chord shapes, and scale patterns.</div>
+      <a href="#" class="resource-link">Download PDF →</a>
+    </div>
+    <div class="resource-card">
+      <div class="resource-icon">🎧</div>
+      <div class="resource-title">Ear Training Exercises</div>
+      <div class="resource-desc">Audio exercises for interval recognition, chord quality, and melodic dictation — Grades 1–5.</div>
+      <a href="#" class="resource-link">Listen online →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <h2 class="cta-title fade-up">Ready to start your musical journey?</h2>
+  <p class="cta-sub fade-up">Book a free 30-minute trial lesson — no commitment, no pressure.</p>
+  <div class="cta-form fade-up">
+    <input class="cta-input" type="email" placeholder="Your email address" />
+    <button class="cta-btn">Book my free trial →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Maya Chen</div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#resources">Resources</a>
+    <a href="mailto:hello@mayachenmusic.com">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 Maya Chen Music</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
